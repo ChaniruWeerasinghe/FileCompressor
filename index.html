@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileCompact | Premium File Compression</title>
+    <meta name="description" content="Fast, secure, and beautiful browser-based file compression tool. Compress any file, including PPTX, instantly.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- JSZip -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i data-lucide="zap" class="logo-icon"></i>
+                <span>FileCompact</span>
+            </div>
+            <div class="status-badge">
+                <span class="dot"></span> Client-side Secure
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <section class="hero">
+                <h1>Compress Any File <span class="gradient-text">Fast</span></h1>
+                <p>High-performance compression directly in your browser. No files ever leave your device.</p>
+            </section>
+
+            <section class="tool-section">
+                <div class="drop-zone" id="dropZone">
+                    <input type="file" id="fileInput" hidden multiple>
+                    <div class="drop-content">
+                        <div class="icon-circle">
+                            <i data-lucide="upload-cloud"></i>
+                        </div>
+                        <h3>Click or drag files here</h3>
+                        <p>Support for PPTX, PDF, Images, and more</p>
+                    </div>
+                </div>
+
+                <div class="settings-panel" id="settingsPanel">
+                    <div class="setting-group">
+                        <label>Compression Level</label>
+                        <div class="custom-select" id="compressionLevel">
+                            <div class="select-trigger">
+                                <span>Balanced</span>
+                                <i data-lucide="chevron-down"></i>
+                            </div>
+                            <div class="select-options">
+                                <div class="option" data-value="1">Fastest</div>
+                                <div class="option selected" data-value="5">Balanced</div>
+                                <div class="option" data-value="9">Maximum</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button id="compressBtn" class="primary-btn" disabled>
+                        <i data-lucide="file-archive"></i>
+                        <span>Compress Now</span>
+                    </button>
+                </div>
+
+                <div id="fileList" class="file-list">
+                    <!-- Files will be added here dynamically -->
+                </div>
+
+                <div id="progressContainer" class="progress-container" style="display: none;">
+                    <div class="progress-info">
+                        <span id="progressText">Compressing...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressBarFill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-links">
+                <a href="https://github.com/Chanii2024" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/chaniru-weerasinghe-36aa2a326/" target="_blank">LinkedIn</a>
+                <a href="https://www.instagram.com/chaniruweerasinghe" target="_blank">Instagram</a>
+            </div>
+            <p>Developed by Chaniru Weerasinghe</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
